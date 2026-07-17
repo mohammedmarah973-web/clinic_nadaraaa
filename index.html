@@ -1,0 +1,2572 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> نضارة | عيادة تجميل البشرة</title>
+    <meta name="description" content=" نضارة لتجميل البشرة - أحدث تقنيات العناية بالبشرة، نضارة إشراقة طبيعية.">
+    
+    <!-- خطوط جوجل العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. إعدادات عامة ومتغيرات الألوان
+           ========================================= */
+        :root {
+            --primary: #8b5a8b;       /* بنفسجي وردي أنيق */
+            --primary-light: #b07ab0; /* بنفسجي فاتح */
+            --primary-dark: #5d3a5d;
+            --accent: #d4a574;        /* ذهبي وردي (Rose Gold) */
+            --accent-hover: #b8895a;
+            --bg-light: #fdf8f5;
+            --bg-soft: #f9f1ec;
+            --text-dark: #2d1f2d;
+            --text-gray: #6b5b6b;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(139, 90, 139, 0.08);
+            --shadow-hover: 0 15px 40px rgba(139, 90, 139, 0.15);
+            --radius: 16px;
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* =========================================
+           2. نظام التنقل (SPA Routing)
+           ========================================= */
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out;
+            padding-top: 80px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 165, 116, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(212, 165, 116, 0.6); }
+        }
+
+        /* =========================================
+           3. شريط التنقل (Navbar)
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 2px 20px rgba(139, 90, 139, 0.05);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i { 
+            color: var(--accent); 
+            font-size: 1.4rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--text-dark);
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active-link {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active-link::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 90, 139, 0.3);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+        }
+
+        .btn-accent:hover {
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* =========================================
+           4. مكونات عامة (Common Components)
+           ========================================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--primary-light));
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(139, 90, 139, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(139, 90, 139, 0.1) 0%, rgba(212, 165, 116, 0.1) 100%);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .card:hover .icon-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        /* =========================================
+           5. الصفحة الرئيسية (Home)
+           ========================================= */
+        
+        /* 1. Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, #3d2547 100%);
+            color: var(--white);
+            padding: 6rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            right: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(176, 122, 176, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 span { 
+            color: var(--accent);
+            position: relative;
+        }
+
+        .hero-text h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            right: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(212, 165, 116, 0.3);
+            border-radius: 4px;
+        }
+        
+        .hero-text p {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .hero-feature i {
+            color: var(--accent);
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            color: var(--primary);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero-badge i { color: var(--accent); }
+
+        /* 2. About Section */
+        .about-img {
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .about-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-soft);
+            border-radius: 10px;
+        }
+
+        .about-feature-item i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* 3. Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(212,165,116,0.1)" stroke-width="0.5"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* 4. Services Preview */
+        .service-card {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--primary-light));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* 5. Before/After Slider */
+        .ba-slider {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            margin: 0 auto;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .ba-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .ba-img-before {
+            background: linear-gradient(135deg, #d4a574 0%, #8b5a8b 100%);
+            width: 50%;
+            border-left: 3px solid var(--accent);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .ba-img-after {
+            background: linear-gradient(135deg, #b07ab0 0%, #d4a574 100%);
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .ba-range {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            z-index: 3;
+            opacity: 0;
+            cursor: ew-resize;
+            transform: translateY(-50%);
+            height: 100%;
+        }
+
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            pointer-events: none;
+            box-shadow: 0 0 20px rgba(212, 165, 116, 0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        /* 6. Testimonials */
+        .testimonial-card {
+            text-align: center;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\201D';
+            font-size: 5rem;
+            color: var(--accent);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-family: serif;
+        }
+
+        .client-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            padding: 3px;
+            background: white;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin: 0.5rem 0;
+        }
+
+        /* 7. Doctors/Experts */
+        .doctor-card {
+            text-align: center;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .doctor-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .doctor-info {
+            padding: 1.5rem;
+        }
+
+        .doctor-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-info p {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* 8. Technology */
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-soft);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .tech-item:hover {
+            background: white;
+            box-shadow: var(--shadow);
+            transform: translateX(-5px);
+        }
+
+        /* 9. Partners */
+        .partners {
+            background: var(--white);
+            padding: 3rem 0;
+        }
+
+        .partner-logo {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: var(--transition);
+            text-align: center;
+            font-weight: bold;
+            color: var(--text-gray);
+            padding: 1.5rem;
+            border: 1px solid rgba(139, 90, 139, 0.1);
+            border-radius: 12px;
+        }
+
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            color: var(--primary);
+            border-color: var(--accent);
+        }
+
+        /* 10. FAQ */
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 1rem;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(139, 90, 139, 0.05);
+            border: 1px solid rgba(139, 90, 139, 0.08);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: var(--bg-soft);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-gray);
+            display: none;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer { display: block; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-item.active { border-color: var(--accent); }
+
+        /* 11. Booking Section */
+        .booking-section {
+            background: linear-gradient(rgba(139, 90, 139, 0.92), rgba(93, 58, 93, 0.92)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="rgba(212,165,116,0.2)" stroke-width="0.5"/></svg>');
+            background-size: cover;
+            color: var(--white);
+        }
+
+        .booking-form {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: var(--radius);
+            color: var(--text-dark);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { 
+            display: block; 
+            margin-bottom: 0.5rem; 
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 2px solid #e8d5e8;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--bg-light);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(139, 90, 139, 0.1);
+            background: white;
+        }
+
+        /* 12. Contact Info */
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(212, 165, 116, 0.2);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* 13. Map */
+        .map-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 450px;
+            margin: 0 auto;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* 14. Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            display: flex;
+            gap: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* 15. Footer */
+        footer {
+            background: linear-gradient(135deg, #2d1f2d 0%, #1a1020 100%);
+            color: #b8a0b8;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 { 
+            color: var(--white); 
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-col ul li { margin-bottom: 0.75rem; }
+        .footer-col ul li a:hover { color: var(--accent); }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* =========================================
+           6. صفحة لماذا نحن (Why Us)
+           ========================================= */
+        .vision-mission {
+            background: var(--white);
+        }
+
+        .vm-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 4px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vm-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .vm-card i {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-list li {
+            padding: 1.25rem;
+            background: var(--white);
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 10px rgba(139, 90, 139, 0.05);
+            border-right: 3px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .achievement-list li:hover {
+            transform: translateX(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .achievement-list i { 
+            color: var(--accent); 
+            font-size: 1.3rem;
+            background: rgba(212, 165, 116, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* =========================================
+           7. صفحة treatments (العلاجات)
+           ========================================= */
+        .treatment-card {
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .treatment-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .treatment-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: white;
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .treatment-content {
+            padding: 1.5rem;
+        }
+
+        .treatment-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        /* =========================================
+           8. صفحة الحلول (Solutions)
+           ========================================= */
+        .solution-card {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .solution-icon {
+            min-width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* =========================================
+           9. صفحة التسعير (Pricing)
+           ========================================= */
+        .pricing-card {
+            text-align: center;
+            position: relative;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(212, 165, 116, 0.2);
+        }
+
+        .pricing-card.featured::before {
+            content: 'الأكثر طلباً';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: white;
+            padding: 0.4rem 1.25rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1.5rem 0;
+        }
+
+        .price span { 
+            font-size: 1rem; 
+            color: var(--text-gray); 
+            font-weight: 400;
+            -webkit-text-fill-color: var(--text-gray);
+        }
+
+        .pricing-features {
+            text-align: right;
+            margin: 2rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1e8f1;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-features li i { 
+            color: var(--accent); 
+            background: rgba(212, 165, 116, 0.1);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 3rem;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .price-table th, .price-table td {
+            padding: 1.25rem 1.5rem;
+            text-align: right;
+            border-bottom: 1px solid #f1e8f1;
+        }
+
+        .price-table th {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            font-weight: 700;
+        }
+
+        .price-table tr:hover { background: var(--bg-soft); }
+
+        /* =========================================
+           10. صفحة مركز التعلم (Learning)
+           ========================================= */
+        .article-card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .article-content {
+            padding: 1.5rem;
+        }
+        .article-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        .article-meta i {
+            color: var(--accent);
+            margin-left: 0.25rem;
+        }
+        .article-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+        .video-placeholder {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            height: 280px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: rgba(212, 165, 116, 0.2);
+            border-radius: 50%;
+            animation: glow 2s ease-in-out infinite;
+        }
+        .video-placeholder i {
+            position: relative;
+            z-index: 2;
+        }
+        .video-placeholder:hover {
+            transform: scale(1.02);
+        }
+        .tips-list {
+            background: linear-gradient(135deg, var(--bg-soft) 0%, white 100%);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid rgba(139, 90, 139, 0.1);
+        }
+        .tips-list li {
+            margin-bottom: 1.25rem;
+            display: flex;
+            gap: 1rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px dashed rgba(139, 90, 139, 0.1);
+        }
+        .tips-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .tips-list li i {
+            color: var(--accent);
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+        /* =========================================
+           11. Gallery Section
+           ========================================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .gallery-item::after {
+            content: '\f00e';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 2rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        /* =========================================
+           12. Process Steps
+           ========================================= */
+        .process-step {
+            text-align: center;
+            position: relative;
+            padding: 2rem 1rem;
+        }
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 25px rgba(139, 90, 139, 0.2);
+        }
+        /* =========================================
+           13. التجاوب مع الشاشات (Responsive)
+           ========================================= */
+        @media (max-width: 992px) {
+            .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-features { justify-content: center; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                overflow-y: auto;
+            }
+            .nav-links.active { right: 0; }
+            .mobile-menu-btn { display: block; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .pricing-card.featured { transform: scale(1); }
+            .newsletter-form { flex-direction: column; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 2rem; }
+            .section-header h2 { font-size: 1.8rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-features { grid-template-columns: 1fr; }
+            .ba-slider { height: 400px; }
+        }
+        
+        
+    </style>
+</head>
+    <!-- شريط التنقل -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-spa"></i>
+                 نضارة
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#" onclick="showPage('home')" class="active-link" data-page="home">الرئيسية</a>
+                <a href="#" onclick="showPage('why-us')" data-page="why-us">لماذا نضارة</a>
+                <a href="#" onclick="showPage('lab')" data-page="lab">جلساتنا التجميلية</a>
+                <a href="#" onclick="showPage('solutions')" data-page="solutions">الحلول</a>
+                <a href="#" onclick="showPage('pricing')" data-page="pricing">الباقات</a>
+                <a href="#" onclick="showPage('learning')" data-page="learning">مركز العناية</a>
+                <button class="btn-primary" onclick="showPage('home'); scrollToSection('booking')">
+                    <i class="fas fa-calendar-check"></i> احجزي موعدك
+                </button>
+            </nav>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    <!-- =========================================
+         الصفحة 1: الرئيسية (Home) - 15+ قسم
+         ========================================= -->
+    <section id="home" class="page active">
+        <!-- 1. Hero Section -->
+        <div class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                                        <h1>اكتشفي <span>نضارة</span> بشرتك الحقيقية</h1>
+                    <p>نقدم لكِ أحدث تقنيات تجميل والعناية بالبشرة بأيدي خبيرات متخصصات، لنمنحكِ إشراقة طبيعية وثقة لا تُضاهى.</p>
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>خبيرات معتمدات دولياً</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>أحدث التقنيات العالمية</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>نتائج مضمونة</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                        <button class="btn-primary btn-accent" onclick="showPage('pricing')">استعرضي باقاتنا</button>
+                        <button class="btn-primary" style="background: transparent; border: 2px solid white;" onclick="showPage('lab')">اكتشفي جلساتنا</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                     <img src="images/1.JPEG">
+
+                </div>
+            </div>
+        </div>
+        <!-- 2. About Section -->
+        <div class="section-padding" style="background: white;">
+            <div class="container">
+                <div class="grid-2" style="align-items: center;">
+                    <div>
+                        <img src="images/2.jpg">
+                    </div>
+                 <div>
+                        <h4 style="color: var(--accent); font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 2px;">من نحن</h4>
+                        <h2 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 1.5rem;">وجهتكِ الأولى لجمال بشرتكِ</h2>
+                        <p style="color: var(--text-gray); margin-bottom: 1.5rem;">عيادة نضارة هي وجهتكِ المثالية للعناية بالبشرة وتجميلها. نجمع بين الخبرة الطبية العميقة وأحدث التقنيات العالمية لنمنحكِ بشرة صحية، مشرقة، وشابة تدوم.</p>
+                         
+                        <div class="about-features">
+                            <div class="about-feature-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>منتجات عالمية معتمدة</span>
+                            </div>
+                            <div class="about-feature-item">
+                                <i class="fas fa-user-md"></i>
+                                <span>خبيرات متخصصات</span>
+                            </div>
+                            <div class="about-feature-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>أعلى معايير التعقيم</span>
+                            </div>
+                            <div class="about-feature-item">
+                                <i class="fas fa-heart"></i>
+                                <span>عناية شخصية مخصصة</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="showPage('why-us')">اقرأي المزيد عنا</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 3. Animated Stats -->
+        <div class="stats" id="stats-section">
+            <div class="container grid-4">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="20">0</span>
+                    <span>سنة من التميز</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="4000">0</span>
+                    <span>عميلة سعيدة</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="12">0</span>
+                    <span>خبيرة متخصصة</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="29">0</span>
+                    <span>جائزة تميز</span>
+                </div>
+            </div>
+        </div>
+        <!-- 4. Main Services -->
+        <div class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>خدماتنا المميزة</h2>
+                    <p>مجموعة شاملة من العلاجات المتقدمة لتلبية جميع احتياجات بشرتك</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card service-card">
+                        <div class="icon-box"><i class="fas fa-syringe"></i></div>
+                        <h3>البوتوكس والفيلر</h3>
+                        <p>حقن تجميلية احترافية لتنعيم التجاعيد وملء الوجه بتقنيات دقيقة لنتائج طبيعية وجذابة.</p>
+                    </div>
+                    <div class="card service-card">
+                        <div class="icon-box"><i class="fas fa-sun"></i></div>
+                        <h3>جلسات الليزر</h3>
+                        <p>أحدث أجهزة الليزر لإزالة الشعر، تجديد البشرة، وعلاج التصبغات بفعالية وأمان.</p>
+                    </div>
+                    <div class="card service-card">
+                        <div class="icon-box"><i class="fas fa-tint"></i></div>
+                        <h3>الميزوثيرابي</h3>
+                        <p>حقن الفيتامينات والمغذيات مباشرة في البشرة لترطيب عميق ونضارة تدوم طويلاً.</p>
+                    </div>
+                    <div class="card service-card">
+                        <div class="icon-box"><i class="fas fa-leaf"></i></div>
+                        <h3>البلازما (PRP)</h3>
+                        <p>تقنية ثورية تستخدم بلازما دمكِ لتجديد خلايا البشرة وتحفيز إنتاج الكولاجين طبيعياً.</p>
+                    </div>
+                    <div class="card service-card">
+                        <div class="icon-box"><i class="fas fa-spa"></i></div>
+                        <h3>الهيدرافيشل</h3>
+                        <p>جلسات تنظيف وترطيب عميق بتقنية متقدمة تمنحكِ بشرة صافية ومشرقة من أول جلسة.</p>
+                    </div>
+                    <div class="card service-card">
+                        <div class="icon-box"><i class="fas fa-magic"></i></div>
+                        <h3>التقشير الكيميائي</h3>
+                        <p>تقنيات متقدمة لإزالة الطبقات التالفة وتجديد البشرة لعلاج حب الشباب والندبات.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 6. Testimonials -->
+        <div class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>تجارب عميلاتنا</h2>
+                    <p>ثقة عميلاتنا هي أكبر إنجازاتنا</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card testimonial-card">
+                        <img src="images/18.jpg" class="client-img" alt="عميلة">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"تجربة رائعة! بشرتي أصبحت أكثر نضارة وإشراقاً بعد جلسات الهيدرافيشل. الخبيرات محترفات والعيادة نظيفة جداً."</p>
+                        <h4 style="margin-top: 1rem; color: var(--primary);">نورة الأحمد</h4>
+                        <small style="color: var(--accent);">جلسات هيدرافيشل</small>
+                    </div>
+                    <div class="card testimonial-card">
+                        <img src="images/19.jpg" class="client-img" alt="عميلة">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"جربت حقن الفيلر وكانت النتيجة طبيعية جداً. الدكتورة كانت دقيقة في اختيار الكمية المناسبة. أنصح بشدة!"</p>
+                        <h4 style="margin-top: 1rem; color: var(--primary);">سارة المالكي</h4>
+                        <small style="color: var(--accent);">حقن فيلر</small>
+                    </div>
+                    <div class="card testimonial-card">
+                        <img src="images/20.jpg" class="client-img" alt="عميلة">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"بعد جلسات الليزر لإزالة الشعر، تخلصت من المشكلة نهائياً. النتائج مذهلة والفريق متعاون جداً. شكراً نضارة!"</p>
+                        <h4 style="margin-top: 1rem; color: var(--primary);">ريم العتيبي</h4>
+                        <small style="color: var(--accent);">ليزر إزالة الشعر</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-padding" style="background: var(--bg-soft);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>رحلتك معنا</h2>
+                    <p>خطوات بسيطة للحصول على بشرة أحلامك</p>
+                </div>
+                <div class="grid-4">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3>استشارة مجانية</h3>
+                        <p style="color: var(--text-gray);">تحليل بشرتكِ وفهم احتياجاتكِ من قبل خبيراتنا</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3>خطة مخصصة</h3>
+                        <p style="color: var(--text-gray);">وضع خطة علاجية شخصية تناسب بشرتكِ وأهدافكِ</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3>العلاج المتقدم</h3>
+                        <p style="color: var(--text-gray);">تطبيق أحدث التقنيات بأيدي خبيرات متخصصات</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3>المتابعة</h3>
+                        <p style="color: var(--text-gray);">متابعة مستمرة لضمان أفضل النتائج</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 7. Doctors -->
+      <div class="section-padding" style="background: white;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>فريقنا من الخبيرات</h2>
+                    <p>نخبة من أفضل أخصائيات التجميل المعتمدات دولياً</p>
+                </div>
+                <div class="grid-4">
+                    <div class="card doctor-card">
+                        <img src="images/5.jpg" class="doctor-img" alt="دكتورة">
+                        <div class="doctor-info">
+                            <h3>د. ليلى الحسن</h3>
+                            <p>استشارية تجميل البشرة</p>
+                        </div>
+                    </div>
+                    <div class="card doctor-card">
+                        <img src="images/6.jpg" class="doctor-img" alt="دكتورة">
+                        <div class="doctor-info">
+                            <h3>د. هدى الزهراني</h3>
+                            <p>أخصائية الليزر التجميلي</p>
+                        </div>
+                    </div>
+                    <div class="card doctor-card">
+                        <img src="images/7.JPG" class="doctor-img" alt="دكتورة">
+                        <div class="doctor-info">
+                            <h3>د. منى السالم</h3>
+                            <p>خبيرة الحقن التجميلية</p>
+                        </div>
+                    </div>
+                    <div class="card doctor-card">
+                        <img src="images/8.JPG" class="doctor-img" alt="دكتورة">
+                        <div class="doctor-info">
+                            <h3>د. ريم الفهد</h3>
+                            <p>أخصائية العناية بالبشرة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+       <!-- 9. Technology -->
+        <div class="section-padding">
+            <div class="container">
+                <div class="grid-2" style="align-items: center;">
+                    <div>
+                        <h4 style="color: var(--accent); font-weight: 700; letter-spacing: 2px;">تقنياتنا</h4>
+                        <h2 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 1.5rem;">أحدث الأجهزة العالمية</h2>
+                        <div class="tech-item">
+                            <div class="icon-box"><i class="fas fa-bolt"></i></div>
+                            <div>
+                                <h4>ليزر الجيل الرابع</h4>
+                                <p style="color: var(--text-gray); font-size: 0.9rem;">أحدث تقنيات الليزر الآمن لجميع أنواع البشرة.</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="icon-box"><i class="fas fa-microscope"></i></div>
+                            <div>
+                                <h4>جهاز تحليل البشرة الذكي</h4>
+                                <p style="color: var(--text-gray); font-size: 0.9rem;">تشخيص دقيق لحالة بشرتكِ بعمق 10 طبقات.</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="icon-box"><i class="fas fa-magic"></i></div>
+                            <div>
+                                <h4>تقنية الهايفو (HIFU)</h4>
+                                <p style="color: var(--text-gray); font-size: 0.9rem;">شد الوجه بدون جراحة بتقنية الموجات فوق الصوتية.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="images/9.jpg" style="border-radius: var(--radius); box-shadow: var(--shadow-hover);" alt="تقنيات">
+                    </div>
+                </div>
+            </div>
+        </div>
+         <!-- 10. Brands/Partners -->
+
+        <div class="partners">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 2rem;">
+                    <h2 style="font-size: 1.8rem;">شركاء النجاح والعلامات التجارية المعتمدة</h2>
+                </div>
+                
+        <div class="grid-4">
+                    <div class="partner-logo">
+                    <h3>JUVÉDERM</h3>
+                </div>
+                    <div class="partner-logo">
+                    <h3>RESTYLANE</h3>
+                </div>
+                <div class="partner-logo">
+                    <h3>BOTOX</h3>
+                </div>
+                    <div class="partner-logo">
+                    <h3> LA MER</h3>
+                </div>
+                    </div>
+            </div>
+        </div>
+
+        <!-- 11. Gallery -->
+        <div class="section-padding" style="background: white;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>معرض أعمالنا</h2>
+                    <p>لمحة من نتائج عميلاتنا الرائعة</p>
+                </div>
+                <section class="services">
+    <div class="accordion">
+        <div class="item" style="background-image:url(images/17.jpg);">
+            
+        </div>
+
+        <div class="item active" style="background-image:url(images/13.jpg);">
+            
+        </div>
+
+        <div class="item" style="background-image:url(images/14.jpg);">
+           
+        </div>
+
+        <div class="item" style="background-image:url(images/15.jpg);">
+           
+        </div>
+
+        <div class="item" style="background-image:url(images/16.jpg);">
+            
+        </div>
+        
+        <div class="item" style="background-image:url(images/29.jpg);">
+            
+        </div>
+
+    </div>
+</section>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+.services{
+    width:100%;
+    padding:20px;
+}
+
+.accordion{
+    display:flex;
+    gap:10px;
+    height:450px;
+    width:100%;
+}
+
+.item{
+    position:relative;
+    flex:1;
+    border-radius:22px;
+    overflow:hidden;
+    cursor:pointer;
+    background-size:cover;
+    background-position:center;
+    transition:flex 0.5s ease, transform 0.5s ease;
+}
+
+/* الخلفية الداكنة */
+.item::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,.15));
+    z-index:1;
+}
+
+/* الصورة المفتوحة افتراضياً */
+.item.active{
+    flex:3;
+}
+
+/* عند المرور بالماوس */
+.accordion:hover .item{
+    flex:1;
+}
+
+.accordion .item:hover{
+    flex:3;
+}
+
+.overlay{
+    position:absolute;
+    bottom:25px;
+    right:25px;
+    color:#fff;
+    z-index:2;
+}
+
+.overlay h3{
+    margin:0;
+    font-size:32px;
+    font-weight:700;
+}
+
+/* للجوال */
+@media (max-width:768px){
+    .accordion{
+        flex-direction:column;
+        height:auto;
+    }
+
+    .item{
+        height:140px;
+        flex:none !important;
+    }
+
+    .item.active{
+        height:320px;
+    }
+
+    .overlay h3{
+        font-size:24px;
+    }
+}
+</style>
+                </div>
+            </div>
+        </div>
+        <!-- 10. Mini CTA -->
+        <div style="background: var(--primary); color: white; text-align: center; padding: 4rem 0;">
+            <div class="container">
+                <h2 style="margin-bottom: 1rem;">هل تبحثين عن بشرة مثالية؟</h2>
+                <p style="margin-bottom: 2rem; opacity: 0.9;">احصلي على استشارة مجانية وتحليل شامل لبشرتكِ اليوم</p>
+                <button class="btn-primary btn-accent" onclick="showPage('home'); scrollToSection('booking')">احجزي استشارتكِ المجانية الآن</button>
+            </div>
+        </div>
+        <!-- 11. FAQ -->
+        <div class="section-padding" style="background: white;">
+            <div class="container" style="max-width: 800px;">
+                <div class="section-header">
+                    <h2>الأسئلة الشائعة</h2>
+                </div>
+                <div class="faq-item active">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل جلسات الليزر آمنة على البشرة؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        نعم، جلسات الليزر آمنة تماماً عند إجرائها بأيدي خبيرات متخصصات. نستخدم أحدث الأجهزة المعتمدة عالمياً ونقوم بتحليل نوع بشرتكِ قبل الجلسة لضمان أفضل النتائج دون أي آثار جانبية.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>كم جلسة أحتاج للحصول على نتائج ملموسة؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        يختلف عدد الجلسات حسب نوع العلاج وحالة بشرتكِ. بعض العلاجات مثل الهيدرافيشل تظهر نتائجها من أول جلسة، بينما تحتاج علاجات أخرى مثل الميزوثيرابي من 3 إلى 6 جلسات للحصول على النتائج المثالية.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل حقن البوتوكس والفيلر مؤلمة؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        نستخدم كريم تخدير موضعي قبل الحقن لتقليل الإحساس بالألم. معظم العميلات يصفن الإجراء بأنه مريح جداً مع إحساس بسيط بالوخز. يمكنكِ العودة لنشاطاتك الطبيعية مباشرة بعد الجلسة.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>ما هي المنتجات المستخدمة في العيادة؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        نستخدم فقط منتجات عالمية معتمدة من FDA ومنظمات الصحة العالمية، بما في ذلك JUVÉDERM، RESTYLANE، وBOTOX الأصلية. جميع منتجاتنا أصلية 100% ومضمونة.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 12. Booking Section -->
+     <div class="section-padding booking-section" id="booking">
+            <div class="container">
+                <div class="grid-2" style="align-items: center;">
+                    <div>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">احجزي موعدكِ الآن</h2>
+                        <p style="margin-bottom: 2rem; opacity: 0.95; font-size: 1.05rem;">املئي النموذج وسيتواصل معكِ فريقنا خلال 24 ساعة لتأكيد الموعد الأنسب لكِ.</p>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4>اتصلي بنا</h4>
+                                <p>05976577225</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>ساعات العمل</h4>
+                                <p>السبت - الخميس: 10:00 ص - 10:00 م</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>العنوان</h4>
+                                <p>مدينة نصر -أعلى نقابة المهندسين</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="booking-form">
+                        <h3 style="color: var(--primary); margin-bottom: 1.5rem; text-align: center;">نموذج الحجز</h3>
+                        <form onsubmit="event.preventDefault(); alert('تم استلام طلبكِ بنجاح! سنتواصل معكِ قريباً.');">
+                            <div class="grid-2" style="gap: 1rem; margin-bottom: 1rem;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>الاسم الكامل</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>رقم الجوال</label>
+                                    <input type="tel" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>الخدمة المطلوبة</label>
+                                <select class="form-control">
+                                    <option>استشارة عامة</option>
+                                    <option>بوتوكس وفيلر</option>
+                                    <option>جلسات ليزر</option>
+                                    <option>ميزوثيرابي</option>
+                                    <option>هيدرافيشل</option>
+                                    <option>بلازما PRP</option>
+                                    <option>تقشير كيميائي</option>
+                                    <option>شد الوجه بالهايفو</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>التاريخ المفضل</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>ملاحظات إضافية</label>
+                                <textarea class="form-control" rows="3" placeholder="اذكري أي تفاصيل تودين مشاركتها..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary btn-accent" style="width: 100%; justify-content: center; padding: 1rem;">تأكيد الحجز</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 13. Contact Details & 14. Map -->
+        <div class="section-padding" style="background: white;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>موقعنا</h2>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3547.3079906775843!2d33.8294646!3d27.2408683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145287bc11509e83%3A0xdad55130a4e45ebd!2sNadara%20Clinic!5e0!3m2!1sen!2s!4v1783245660625!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+        </div>
+        </div>
+        <!-- 15. Newsletter -->
+        <div class="newsletter">
+            <div class="container">
+                <h2>اشترك في نشرتنا البريدية</h2>
+                <p>احصل على أحدث النصائح الصحية وعروض العيادة الحصرية مباشرة إلى بريدك</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('شكراً لاشتراكك!');">
+                    <input type="email" placeholder="أدخل بريدك الإلكتروني" required>
+                    <button type="submit" class="btn-primary" style="background: var(--primary);">اشتراك</button>
+                </form>
+            </div>
+        </div>
+    </section>
+<!-- ===== الصفحة 2: لماذا نضارة ===== -->
+ <section id="why-us" class="page">
+    <div class="section-padding vision-mission">
+        <div class="container">
+
+            <div class="section-header">
+                <h2>لماذا عيادة نضارة؟</h2>
+                <p>نمنح بشرتك العناية التي تستحقها.</p>
+            </div>
+
+            <div class="grid-4">
+
+                <div class="card">
+                    <div class="icon-box">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>رؤيتنا</h3>
+                    <p>
+                        أن نكون الوجهة الرائدة والأكثر موثوقية في مجال العناية بالبشرة
+                        والجمال في المنطقة، من خلال الابتكار والتميز في كل خدمة نقدمها.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon-box">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>رسالتنا</h3>
+                    <p>
+                        توفير خدمات عناية بالبشرة شاملة ومتكاملة بأعلى معايير الجودة
+                        العالمية، في بيئة مريحة وآمنة تركز على راحتك أولاً.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon-box">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>قيمنا</h3>
+                    <p>
+                        النزاهة، التعاطف، التميز، والابتكار المستمر. نؤمن بأن كل عميلة
+                        تستحق عناية مخصصة تناسب احتياجاتها الفريدة.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon-box">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>اعتماداتنا</h3>
+                    <p>
+                        معتمدون من وزارة الصحة، حاصلون على جائزة التميز في خدمة العملاء
+                        لعام 2025، ونستخدم منتجات حاصلة على شهادات عالمية.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="section-padding vision-mission">
+        <div class="container">
+
+            <div class="section-header">
+               <h2>معايير الجودة التي نفتخر بها</h2>
+<p>نحرص على تقديم خدمات احترافية بأحدث الأجهزة وعلى أيدي مختصات ذوات خبرة.</p>
+            </div>
+
+            <div class="grid-3">
+
+                <div class="card">
+                    <div class="icon-box">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>معتمدون دولياً</h3>
+                    <p>حاصلون على اعتمادات عالمية من أفضل الهيئات الصحية.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon-box">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>خبيرات متخصصات</h3>
+                    <p>فريق من أفضل الأخصائيات بخبرة تتجاوز 10 سنوات.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon-box">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>منتجات فاخرة</h3>
+                    <p>نستخدم فقط المنتجات الأصلية المعتمدة من FDA.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>  
+    <!-- =========================================
+         الصفحة 3: خدمات المختبرات (Lab)
+         ========================================= -->
+    <section id="lab" class="page">
+        <div class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>خدمات مختبرات لازورد</h2>
+                    <p>دقة تصنيع عالمية باستخدام أحدث تقنيات الطب الرقمي</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card lab-service-card">
+                        <img src="images/28.jpg""البوتوكس" alt="بوتوكس">
+                        <div style="padding: 1.5rem;">
+                            <h3>البوتوكس</h3>
+                            <p style="color: var(--text-gray); margin: 1rem 0;">تنعيم التجاعيد وخطوط التعبير بنتائج طبيعية تدوم.</p>
+                           <a href="https://www.mayoclinic.org/ar/tests-procedures/botox/about/pac-20384658"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="color: var(--primary); font-weight: 700;">
+    اعرف المزيد
+    <i class="fas fa-arrow-left"></i>
+</a>
+                        </div>
+                    </div>
+                    <div class="card lab-service-card">
+                        <img src="images/22.webp"=الميزوثيرابي" alt="الميزوثيرابي">
+                        <div style="padding: 1.5rem;">
+                            <h3>الميزوثيرابي</h3>
+                            <p style="color: var(--text-gray); margin: 1rem 0;">حقن الفيتامينات لترطيب عميق ونضارة تدوم.</p>
+                            <a href="https://www.starssmile.com/blog/%D9%85%D8%A7-%D9%87%D9%88-%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D9%88%D8%AB%D9%8A%D8%B1%D8%A7%D8%A8%D9%8A%D8%9F12"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="color: var(--primary); font-weight: 700;">
+    اعرف المزيد
+    <i class="fas fa-arrow-left"></i>
+</a>
+                        </div>
+                    </div>
+                    <div class="card lab-service-card">
+                        <img src="images/23.jpg"=البلازما" alt="البلازما">
+                        <div style="padding: 1.5rem;">
+                            <h3>البلازما PRP</h3>
+                            <p style="color: var(--text-gray); margin: 1rem 0;">تجديد طبيعي للبشرة باستخدام بلازما دمكِ.</p>
+                            <a href="https://altibbi.com/%D9%85%D8%B5%D8%B7%D9%84%D8%AD%D8%A7%D8%AA-%D8%B7%D8%A8%D9%8A%D8%A9/%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D9%84/%D8%AD%D9%82%D9%86-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%B2%D9%85%D8%A7"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="color: var(--primary); font-weight: 700;">
+    اعرف المزيد
+    <i class="fas fa-arrow-left"></i>
+</a>
+                        </div>
+                    </div>
+                    <div class="card lab-service-card">
+                        <img src="images/25.jpg"=الهايفو" alt="الهايفو">
+                        <div style="padding: 1.5rem;">
+                            <h3>الهايفو</h3>
+                            <p style="color: var(--text-gray); margin: 1rem 0;">شد الوجه بدون جراحة بتقنية الموجات فوق الصوتية.</p>
+                            <a href="https://www.quartzclinique.com/ar/%D9%87%D8%A7%D9%8A%D9%81%D9%88-%D9%84%D9%84%D9%88%D8%AC%D9%87"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="color: var(--primary); font-weight: 700;">
+    اعرف المزيد
+    <i class="fas fa-arrow-left"></i>
+</a>
+                        </div>
+                    </div>
+                    <div class="card lab-service-card">
+                     
+                        <img src="images/24.JPG"=التقشير" alt="التقشير">
+                        <div style="padding: 1.5rem;">
+                            <h3>التقشير الكيميائي</h3>
+                            <p style="color: var(--text-gray); margin: 1rem 0;">  لإزالة الطبقات التالفة وتجديد البشرة لعلاج حب الشباب والندبات.</p>
+                            <a href="https://www.webteb.com/articles/%D8%A7%D9%84%D8%AA%D9%82%D8%B4%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A6%D9%8A-%D9%84%D9%84%D8%AA%D8%B5%D8%A8%D8%BA%D8%A7%D8%AA_33881"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="color: var(--primary); font-weight: 700;">
+    اعرف المزيد
+    <i class="fas fa-arrow-left"></i>
+</a>
+                        </div>
+                    </div>
+                    <div class="card lab-service-card">
+                        <img src="images/26.jpg" alt="الخيوط">
+                        <div style="padding: 1.5rem;">
+                            <h3>الخيوط التجميلية</h3>
+                            <p style="color: var(--text-gray); margin: 1rem 0;">رفع الوجه والرقبة بخيوط PDO لنتائج فورية.</p>
+                 <a href="https://www.quartzclinique.com/ar/%D8%A7%D9%84%D8%AE%D9%8A%D9%88%D8%B7-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84%D9%8A%D8%A9-%D9%84%D9%84%D9%88%D8%AC%D9%87" 
+   target="_blank"
+   style="color: var(--primary); font-weight: 700;">
+    اعرف المزيد <i class="fas fa-arrow-left"></i>
+</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         الصفحة 4: الحلول (Solutions)
+         ========================================= -->
+    <section id="solutions" class="page">
+    <div class="section-padding" style="background: white;">
+        <div class="container">
+            <div class="section-header">
+                <h2>حلول متكاملة للعناية ببشرتك</h2>
+                <p>في نضارة، نحن لا نقدم خدمة تجميل فحسب، بل نبني علاقة ثقة تدوم مدى الحياة.</p>
+            </div>
+
+            <div class="grid-2">
+
+                <div class="card solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div>
+                        <h3>تنظيف البشرة العميق</h3>
+                        <p style="color: var(--text-gray);">
+                            تنظيف احترافي يزيل الشوائب والرؤوس السوداء ويمنح بشرتك إشراقة ونضارة طبيعية.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div>
+                        <h3>علاج التصبغات</h3>
+                        <p style="color: var(--text-gray);">
+                            برامج علاجية متخصصة لتوحيد لون البشرة والتخفيف من آثار الشمس والكلف والبقع الداكنة.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div>
+                        <h3>علاج حب الشباب وآثاره</h3>
+                        <p style="color: var(--text-gray);">
+                            خطط علاجية مخصصة تساعد على تقليل الحبوب وآثارها واستعادة صفاء البشرة.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div>
+                        <h3>جلسات النضارة والتجديد</h3>
+                        <p style="color: var(--text-gray);">
+                            تقنيات حديثة لتحفيز الكولاجين وتجديد خلايا البشرة للحصول على مظهر أكثر حيوية وشباباً.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card solution-card" style="grid-column: 1 / -1; max-width: 700px; margin: 0 auto;">
+                    <div class="solution-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div>
+                        <h3>رعاية مخصصة لكل بشرة</h3>
+                        <p style="color: var(--text-gray);">
+                            في <strong>نضارة</strong> نؤمن بأن كل بشرة فريدة، لذلك نقدم استشارات وخطط عناية مصممة خصيصاً لتلبية احتياجاتك، لأننا لا نقدم خدمة تجميل فحسب، بل نبني علاقة ثقة تدوم مدى الحياة.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+                  
+
+    <!-- =========================================
+         الصفحة 5: التسعير (Pricing)
+         ========================================= -->
+    <section id="pricing" class="page">
+        <div class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>باقات العناية بالبشرة</h2>
+                    <p>أسعار شفافة ومناسبة للجميع مع إمكانية التقسيط</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card pricing-card">
+                        <h3>الباقة الأساسية</h3>
+                        <div class="price">299 <span>$</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> تحليل البشرة الشامل</li>
+                            <li><i class="fas fa-check"></i> تنظيف عميق للبشرة</li>
+                            <li><i class="fas fa-check"></i>  قناع مرطب</li>
+                            <li><i class="fas fa-check"></i> خطة عناية مبدئية</li>
+                        </ul>
+                        <button class="btn-primary" style="width: 100%; justify-content: center;">اختر الباقة</button>
+                    </div>
+                    <div class="card pricing-card featured">
+                        <h3>الباقة المتقدمة</h3>
+                        <div class="price">1,29 <span>$</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> جميع مميزات الأساسية</li>
+                            <li><i class="fas fa-check"></i> جلسة هايدرافيشل</li>
+                            <li><i class="fas fa-check"></i> تقشير خفيف مجاني</li>
+                            <li><i class="fas fa-check"></i> متابعة لمدة شهر</li>
+                        </ul>
+                        <button class="btn-primary btn-accent" style="width: 100%; justify-content: center;">اختر الباقة</button>
+                    </div>
+                    <div class="card pricing-card">
+                        <h3>الباقة المميزة</h3>
+                        <div class="price">2,49 <span>$</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> جميع مميزات المتقدمة</li>
+                            <li><i class="fas fa-check"></i>جلسة ميزوثيرابي</li>
+                            <li><i class="fas fa-check"></i> خصم 25% على المنتجات</li>
+                            <li><i class="fas fa-check"></i> أولوية في الحجز</li>
+                        </ul>
+                        <button class="btn-primary" style="width: 100%; justify-content: center;">اختر الباقة</button>
+                    </div>
+                </div>
+
+               
+    </section>
+
+
+   <!-- =========================================
+     مركز التعلم - نضارة
+========================================= -->
+<section id="learning" class="page">
+    <div class="section-padding" style="background:#faf8f6;">
+        <div class="container">
+
+            <div class="section-header">
+                
+                <h2>تعلمي كيف تعتنين ببشرتك</h2>
+                <p>
+                    اكتشفي أحدث النصائح والمعلومات للعناية بالبشرة
+                    والحفاظ على إشراقتها طوال العام.
+                </p>
+            </div>
+            <div class="grid-3">
+
+                <div class="card article-card">
+                    <img src="images/34.jpg" alt="العناية بالبشرة">
+                    <div style="padding:25px">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 16 يونيو 2026</span>
+                        </div>
+                        <h3>روتين صباحي لبشرة مشرقة</h3>
+                        <p>
+                            تعرفي على الخطوات الأساسية التي تمنح بشرتك
+                            الترطيب والإشراقة طوال اليوم.
+                        </p><br>
+
+                        <a href="https://altibbi.com/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D8%B7%D8%A8%D9%8A%D8%A9/%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D9%84/%D8%A7%D9%84%D8%B1%D9%88%D8%AA%D9%8A%D9%86-%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%AD-%D9%84%D9%84%D8%B9%D9%86%D8%A7%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9-5814"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="color: var(--accent); font-weight: 700;">
+    اقرأ المزيد
+    <i class="fas fa-arrow-left"></i>
+</a>
+                    </div>
+                </div>
+                <div class="card article-card">
+                    <img src="images/36.jpg" alt="واقي الشمس">
+
+                    <div style="padding:25px">
+
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 5 يونيو 2026</span>
+                        </div>
+
+                        <h3>لماذا يعتبر واقي الشمس ضرورياً؟</h3>
+
+                        <p>
+                            حماية البشرة من أشعة الشمس خطوة أساسية
+                            للحفاظ على نضارتها وتأخير علامات التقدم بالعمر.
+                        </p>
+                        
+                       <a href="https://altibbi.com/%D9%85%D8%B5%D8%B7%D9%84%D8%AD%D8%A7%D8%AA-%D8%B7%D8%A8%D9%8A%D8%A9/%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D9%84/%D9%88%D8%A7%D9%82%D9%8A-%D8%A7%D9%84%D8%B4%D9%85%D8%B3"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="color: var(--accent); font-weight: 700;">
+    اقرأ المزيد
+    <i class="fas fa-arrow-left"></i>
+</a>
+
+                    </div>
+                </div>
+
+                <div class="card article-card">
+                    <img src="images/30.jpg" alt="حب الشباب">
+
+                    <div style="padding:25px">
+
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 22 مايو 2026</span>
+                        </div>
+
+                        <h3>كيف تتعاملين مع حب الشباب؟</h3>
+
+                        <p>
+                            نصائح تساعدك على تقليل ظهور الحبوب والمحافظة
+                            على بشرة أكثر صفاءً.
+                        </p><br>
+                        <a href="https://www.mayoclinic.org/ar/diseases-conditions/acne/symptoms-causes/syc-20368047"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="color: var(--accent); font-weight: 700;">
+    اقرأ المزيد
+    <i class="fas fa-arrow-left"></i>
+</a>
+                       
+                        
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="margin-top:80px;" class="grid-2">
+
+                <div class="card" style="padding:35px">
+
+                    <h3 style="margin-bottom:25px;color:var(--primary)">
+                        نصائح سريعة
+                    </h3>
+
+                    <div class="tip-item">
+                        ✅ نظفي بشرتك مرتين يومياً.
+                    </div>
+
+                    <div class="tip-item">
+                        ✅ استخدمي واقي الشمس يومياً.
+                    </div>
+
+                    <div class="tip-item">
+                        ✅ اشربي كمية كافية من الماء.
+                    </div>
+
+                    <div class="tip-item">
+                        ✅ استخدمي منتجات تناسب نوع بشرتك.
+                    </div>
+
+                    <div class="tip-item">
+                        ✅ لا تنامي بالمكياج.
+                    </div>
+
+                </div>
+
+                <div class="card" style="padding:35px;text-align:center">
+
+                    <i class="fas fa-spa"
+                       style="font-size:70px;color:var(--accent);margin-bottom:20px;">
+                    </i>
+                    <h3>هل تحتاجين استشارة؟</h3>
+                    <p style="margin:20px 0;color:var(--text-gray)">
+                        فريق نضارة جاهز لمساعدتك في اختيار العلاج
+                        المناسب لنوع بشرتك.
+                    </p>
+                     <button class="btn-primary" onclick="showPage('home'); scrollToSection('booking')">
+                    <i class="fas fa-calendar-check"></i> احجزي موعدك
+                </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+    16. Footer (تذييل الصفحة)
+    ========================================= -->
+<footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-spa" style="color: var(--accent);"></i> نضارة
+                    </h3>
+                    <p style="margin-bottom: 1.5rem;">نرافقك في رحلة العناية ببشرتك بخبرة، واهتمام، وتقنيات حديثة تمنحك إشراقة تدوم.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://www.facebook.com/NadaraClinics/" 
+   target="_blank"
+   style="width: 40px; height: 40px; background: #1e293b; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: 0.3s;">
+    <i class="fab fa-facebook-f"></i>
+</a>
+                       <a href="https://www.instagram.com/nadharaskincenter/?hl=ar" 
+   target="_blank"
+   style="width: 40px; height: 40px; background: #1e293b; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: 0.3s;">
+    <i class="fab fa-instagram"></i>
+</a>
+                        <a href="https://www.snapchat.com/tag/%D9%86%D8%B6%D8%A7%D8%B1%D9%87" 
+   target="_blank"
+   style="width: 40px; height: 40px; background: #1e293b; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: 0.3s;">
+    <i class="fab fa-snapchat"></i>
+</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')">الرئيسية</a></li>
+                        <li><a href="#" onclick="showPage('why-us')">لماذا نضارة</a></li>
+                        <li><a href="#" onclick="showPage('lab')">جلساتنا التجميلية</a></li>
+                        <li><a href="#" onclick="showPage('pricing')">الباقات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>الخدمات</h3>
+                    <ul>
+                        <li><a  onclick="showPage('lab')" href="#">البوتوكس والفيلر</a></li>
+                        <li><a onclick="showPage('lab')" href="#">جلسات الليزر</a></li>
+                        <li><a onclick="showPage('lab')" href="#">التقشير الكيميائي</a></li>
+                        <li><a  onclick="showPage('lab')"href="#">الخيوط التجميلية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" style="margin-left: 0.5rem; color: var(--accent);"></i> أعلي نقابة المهندسين، أمام النصر الرئيسي </li>
+                        <li><i class="fas fa-phone" style="margin-left: 0.5rem; color: var(--accent);"></i> 0597657225</li>
+                        <li><i class="fas fa-envelope" style="margin-left: 0.5rem; color: var(--accent);"></i> info@Nadaraa-Clinic.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026  نضارة للعناية بالبشرة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- =========================================
+         JavaScript Logic
+         ========================================= -->
+    <script>
+        // 1. SPA Routing Logic
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active-link');
+                if(link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active-link');
+                }
+            });
+            
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Re-trigger stats animation if home page
+            if(pageId === 'home') {
+                animateStats();
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            setTimeout(() => {
+                const element = document.getElementById(sectionId);
+                if(element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 100);
+        }
+
+        // 2. Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // 3. Before/After Slider Logic
+        function updateSlider(value) {
+            document.getElementById('baBefore').style.width = value + '%';
+            document.getElementById('baHandle').style.left = value + '%';
+        }
+
+        // 4. FAQ Accordion Logic
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+            
+            // Open clicked if it wasn't active
+            if(!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // 5. Animated Statistics (Intersection Observer)
+        let statsAnimated = false;
+        function animateStats() {
+            if(statsAnimated) return;
+            
+            const statsSection = document.getElementById('stats-section');
+            if(!statsSection) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        const counters = document.querySelectorAll('.stat-number');
+                        counters.forEach(counter => {
+                            const target = +counter.getAttribute('data-target');
+                            const duration = 2000; // 2 seconds
+                            const increment = target / (duration / 16); // 60fps
+                            
+                            let current = 0;
+                            const updateCounter = () => {
+                                current += increment;
+                                if(current < target) {
+                                    counter.innerText = Math.ceil(current) + (target > 100 ? '+' : '');
+                                    requestAnimationFrame(updateCounter);
+                                } else {
+                                    counter.innerText = target + (target > 100 ? '+' : '');
+                                }
+                            };
+                            updateCounter();
+                        });
+                        statsAnimated = true;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            observer.observe(statsSection);
+        }
+
+        // Initialize stats animation on load if home is visible
+        window.addEventListener('load', () => {
+            animateStats();
+        });
+
+        // 6. Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if(window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
